@@ -14,3 +14,8 @@ dist/
 node_modules/
 .env
 *.log
+
+# Safari build: staged copy made by safari/sync.sh, and Xcode user data
+safari/web-extension/
+xcuserdata/
+DerivedData/

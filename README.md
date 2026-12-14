@@ -1,4 +1,6 @@
-# KAIST Library Plus (비공식)
+# KAIST Library Plus (비공식) — Safari판
+
+> [Odung2/kaist-library-plus](https://github.com/Odung2/kaist-library-plus)의 포크예요. 같은 확장을 macOS·iOS Safari 웹 확장으로 빌드하는 Xcode 프로젝트를 더했어요. 빌드 방법은 [`safari/README.md`](safari/README.md)에 있어요.
 
 KAIST 도서관 검색, 내 서재, 협업공간 예약을 한 화면에서 쓰는 크롬 확장 프로그램이에요.
 학생이 만든 비공식 도구이고 KAIST 도서관과는 관계가 없어요.

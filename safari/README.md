@@ -1,0 +1,43 @@
+# Safari판 (macOS · iOS)
+
+크롬 확장과 같은 코드를 Safari 웹 확장으로 감싼 Xcode 프로젝트예요.
+확장 코드(루트의 `manifest.json`, `*.js`, `app/` 등)는 그대로 두고, 빌드할 때 Safari용 복사본을 만들어요.
+그래서 원본 레포(`upstream`)의 변경을 그대로 받아올 수 있어요.
+
+## 빌드
+
+```sh
+safari/sync.sh                     # 확장 파일을 safari/web-extension/ 으로 복사하고 Safari에 맞게 고침
+open "safari/KAIST Library Plus/KAIST Library Plus.xcodeproj"
+```
+
+Xcode에서 `KAIST Library Plus (macOS)` 또는 `(iOS)` 스킴을 골라 실행해요. 확장 파일을 고쳤다면 빌드 전에 `safari/sync.sh`를 다시 돌려요.
+
+- **macOS**: 앱을 한 번 실행한 뒤 Safari → Settings → Extensions에서 켜요. 서명 없이 개발 빌드를 쓰려면
+  Safari → Settings → Advanced → "Show features for web developers"를 켜고, Develop 메뉴에서 "Allow Unsigned Extensions"를 켜요(Safari를 다시 열 때마다 꺼져요).
+- **iOS**: Xcode에서 Signing & Capabilities의 Team을 본인 Apple ID로 바꾸고 아이폰에 설치한 뒤,
+  Settings → Apps → Safari → Extensions에서 켜요.
+- 처음 켜면 `library.kaist.ac.kr`, `libit.kaist.ac.kr` 접근 권한을 물어요. "Always Allow on Every Website" 대신 두 사이트만 허용해도 돼요.
+
+## 크롬판과 다른 점 (`safari/adapt.py`)
+
+- `minimum_chrome_version`을 뺐어요.
+- Safari는 manifest `content_scripts`의 `"world": "MAIN"`을 지원하지 않을 수 있어요. 그래서 페이지 쪽에서 도는 스크립트
+  (`bridge.js`, `kaibook.js`, `clicker-guard.js`)는 manifest에서 빼고, `background.js`가 `scripting.registerContentScripts`로
+  같은 조건(같은 주소, 같은 실행 시점, page world)으로 등록해요. 이 때문에 `scripting` 권한이 추가돼요. 스크립트 내용은 그대로예요.
+
+## 원본 변경 받아오기
+
+```sh
+git fetch upstream
+git merge upstream/main
+safari/sync.sh
+```
+
+## Xcode 프로젝트 다시 만들기
+
+```sh
+safari/sync.sh
+cd safari && xcrun safari-web-extension-converter web-extension --project-location . \
+  --app-name "KAIST Library Plus" --bundle-identifier com.joonseokym.kaist-library-plus --swift --no-open --no-prompt --force
+```
