@@ -9,6 +9,7 @@
 ```sh
 safari/sync.sh                     # 확장 파일을 safari/web-extension/ 으로 복사하고 Safari에 맞게 고침
 open "safari/KAIST Library Plus/KAIST Library Plus.xcodeproj"
+# 또는 명령줄: cd "safari/KAIST Library Plus" && xcodebuild -scheme "KAIST Library Plus (macOS)" -derivedDataPath ../build -allowProvisioningUpdates build
 ```
 
 Xcode에서 `KAIST Library Plus (macOS)` 또는 `(iOS)` 스킴을 골라 실행해요. 확장 파일을 고쳤다면 빌드 전에 `safari/sync.sh`를 다시 돌려요.
@@ -16,7 +17,8 @@ Xcode에서 `KAIST Library Plus (macOS)` 또는 `(iOS)` 스킴을 골라 실행�
 서명은 Automatic, 팀은 `DEVELOPMENT_TEAM`(Personal Team)으로 설정돼 있어요. 다른 사람이 빌드하려면
 Xcode의 Signing & Capabilities에서 Team을 자기 Apple ID로, 번들 ID(`com.joonseokym.kaist-library-plus`)를 겹치지 않는 값으로 바꿔요.
 
-- **macOS**: 앱을 한 번 실행한 뒤 Safari → Settings → Extensions에서 켜요. Xcode에서 개발 인증서로 서명한 빌드라
+- **macOS**: 앱을 한 번 실행한 뒤 Safari를 완전히 종료(⌘Q)했다가 다시 열고, Safari → Settings → Extensions에서 켜요.
+  목록에 안 보이면 같은 번들 ID로 빌드된 다른 사본(다른 DerivedData 등)이 등록돼 있지 않은지 `pluginkit -m -v -i com.joonseokym.kaist-library-plus.Extension`으로 확인해요. Xcode에서 개발 인증서로 서명한 빌드라
   "Allow Unsigned Extensions"는 필요 없어요.
 - **iOS**: 아이폰을 연결해 실행한 뒤 Settings → Apps → Safari → Extensions에서 켜요. 처음엔 Settings → Privacy & Security →
   Developer Mode를 켜야 할 수 있어요. 무료 Personal Team 서명은 7일마다 다시 설치해야 해요.
